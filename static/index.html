@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dalil: campus guide robot</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 19V7l7-3 4 4 5-2v11l-5 2-4-4-7 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/></svg>
+    </span>
+    <span class="brand-text"><b>Dalil</b><i data-i="tagline">campus guide robot</i></span>
+  </div>
+  <div class="seg" role="group" aria-label="Language">
+    <button id="en" class="on" type="button">English</button>
+    <button id="ar" type="button">العربية</button>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div>
+      <p class="eyebrow" data-i="eyebrow">Campus floor · 72 × 48 cells at 0.5 m</p>
+      <h1 data-i="h1">Send it anywhere.<br>It finds the way.</h1>
+      <p class="lede" data-i="lede">Pick a room, press go, and watch the robot drive the plan it made. Drop a wall in front of it and it replans on the spot, without starting over.</p>
+    </div>
+    <dl class="metrics">
+      <div><dt data-i="m1k">Plan time</dt><dd>0.47<span>ms</span></dd></div>
+      <div><dt data-i="m2k">A* vs Dijkstra</dt><dd>101<span data-i="m2u">vs 1,437 nodes</span></dd></div>
+      <div><dt data-i="m3k">Runs finished</dt><dd>60<span>/60</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="work">
+    <div class="plan-card">
+      <div class="card-head">
+        <div>
+          <h2 data-i="plantitle">Plan view</h2>
+          <p data-i="planhint">Three corridors, twelve rooms, one robot</p>
+        </div>
+        <div class="modes" role="group" aria-label="Mode">
+          <button id="mode-goal" class="on" type="button" data-i="modegoal">Destination</button>
+          <button id="mode-wall" type="button" data-i="modewall">Drop a wall</button>
+        </div>
+      </div>
+      <div class="stage">
+        <canvas id="cv" aria-label="Floor plan"></canvas>
+        <div class="legend">
+          <span><i class="sw-path"></i><span data-i="lgpath">planned path</span></span>
+          <span><i class="sw-driven"></i><span data-i="lgdriven">driven</span></span>
+          <span><i class="sw-wall"></i><span data-i="lgwall">new wall</span></span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="console">
+      <div class="card-head">
+        <div>
+          <h2 data-i="constitle">Console</h2>
+          <p id="status" data-i="ready">ready</p>
+        </div>
+        <span class="pill" id="modePill" data-i="pillgoal">destination</span>
+      </div>
+
+      <p class="block-label" data-i="dests">Destinations</p>
+      <div class="chips" id="rooms"></div>
+
+      <div class="transport">
+        <button id="go" class="primary" type="button" data-i="go">Go</button>
+        <button id="pause" class="ghost" type="button" data-i="pause" disabled>Pause</button>
+        <button id="reset" class="ghost" type="button" data-i="reset">Reset</button>
+      </div>
+
+      <div class="speed">
+        <label for="speed" data-i="speed">Speed</label>
+        <input id="speed" type="range" min="1" max="10" step="1" value="5">
+        <output id="speedOut">5×</output>
+      </div>
+
+      <dl class="tele">
+        <div><dt data-i="t1">Planned distance</dt><dd id="tDist">—</dd></div>
+        <div><dt data-i="t2">Straight line</dt><dd id="tStraight">—</dd></div>
+        <div><dt data-i="t3">Nodes expanded</dt><dd id="tNodes">—</dd></div>
+        <div><dt data-i="t4">Last plan</dt><dd id="tMs">—</dd></div>
+        <div><dt data-i="t5">Replans this run</dt><dd id="tReplans">0</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <p class="foot" data-i="foot">The floor plan is hand-authored, 3,456 cells at 0.5 m. The planner is A* on an eight-connected grid with no corner cutting; the numbers above come from results.json, measured on 200 start and goal pairs with a fixed seed.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
