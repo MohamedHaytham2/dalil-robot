@@ -15,6 +15,9 @@ import planner
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(ROOT, "static")
 FONTS = os.path.join(ROOT, "fonts")
+if not os.path.isdir(FONTS):
+    # When the web upload puts the font files at the repo root, serve them from there.
+    FONTS = ROOT
 PORT = int(os.environ.get("PORT", "8096"))
 
 
