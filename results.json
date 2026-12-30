@@ -1,0 +1,24 @@
+{
+  "map": {
+    "w": 72,
+    "h": 48,
+    "res_m": 0.5,
+    "free_cells": 2913
+  },
+  "trials": 200,
+  "seed": 7,
+  "success": 200,
+  "fail": 0,
+  "mean_path_m": 13.6,
+  "mean_straight_ratio": 1.061,
+  "max_straight_ratio": 1.082,
+  "mean_plan_ms": 0.473,
+  "p95_plan_ms": 1.019,
+  "mean_expanded_astar": 100.9,
+  "mean_expanded_dijkstra": 1436.5,
+  "mean_dijkstra_ms": 5.667,
+  "replan_runs": 60,
+  "replan_mean_injections": 8.1,
+  "replan_failures": 0,
+  "no_replan_failures": 54
+}
